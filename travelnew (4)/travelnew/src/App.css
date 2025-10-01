@@ -1,0 +1,95 @@
+/* Reset default margin and padding */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  color: #222; /* default text color */
+  min-height: 100vh;
+  position: relative;
+  z-index: 0;
+
+  /* Background image */
+  background-image: url('./assets/travelaibgimage.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Overlay for better readability on background */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.35); /* semi-transparent dark overlay */
+  z-index: -1; /* behind all content */
+  pointer-events: none; /* lets clicks pass through */
+}
+
+/* Main content container - centers content with max width */
+#root {
+  max-width: 1280px;
+  margin: 0 auto; /* centers container */
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 1; /* above overlay */
+}
+
+/* Logo styles */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms ease-in-out;
+  cursor: pointer; /* indicates interactivity */
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+  animation: logo-glow 1.5s ease-in-out infinite;
+}
+
+@keyframes logo-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 1.5em #646cffaa);
+  }
+  50% {
+    filter: drop-shadow(0 0 2.5em #646cffcc);
+  }
+}
+
+/* Card container styling */
+.card {
+  padding: 2em;
+  background: rgba(255, 255, 255, 0.9); /* subtle white bg with transparency */
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin: 1em auto;
+  max-width: 600px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Text styling for "read the docs" or similar */
+.read-the-docs {
+  color: #888;
+  font-style: italic;
+  margin-top: 1rem;
+}
+
+/* Responsive tweaks for small screens */
+@media (max-width: 600px) {
+  #root {
+    padding: 1rem;
+  }
+  
+  .logo {
+    height: 4em;
+    padding: 1em;
+  }
+  
+  .card {
+    padding: 1em;
+    max-width: 100%;
+  }
+}
